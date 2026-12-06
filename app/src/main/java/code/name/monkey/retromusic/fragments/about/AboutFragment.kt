@@ -66,7 +66,7 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener {
 
     private fun getAppVersion(): String {
         return try {
-            requireActivity().packageManager.getPackageInfo(requireActivity().packageName, 0).versionName
+            requireActivity().packageManager.getPackageInfo(requireActivity().packageName, 0).versionName.orEmpty()
         } catch (e: PackageManager.NameNotFoundException) {
             e.printStackTrace()
             "0.0.0"
