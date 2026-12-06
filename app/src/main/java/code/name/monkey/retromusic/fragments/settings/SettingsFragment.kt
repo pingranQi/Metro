@@ -26,9 +26,8 @@ import code.name.monkey.retromusic.appshortcuts.DynamicShortcutManager
 import code.name.monkey.retromusic.databinding.FragmentSettingsBinding
 import code.name.monkey.retromusic.extensions.findNavController
 import com.afollestad.materialdialogs.MaterialDialog
-import com.afollestad.materialdialogs.color.ColorCallback
 
-class SettingsFragment : Fragment(R.layout.fragment_settings), ColorCallback {
+class SettingsFragment : Fragment(R.layout.fragment_settings), Function2<MaterialDialog, Int, Unit> {
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
 

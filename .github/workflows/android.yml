@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
       - name: Lint Android
-        run: ./gradlew lint
+        run: ./gradlew lint --warning-mode all
 
   build:
     runs-on: ubuntu-latest
@@ -34,4 +34,4 @@ jobs:
           distribution: 'zulu'
       - uses: gradle/actions/setup-gradle@v6
       - name: Build
-        run: ./gradlew app:assemble
+        run: ./gradlew app:assemble --warning-mode all
