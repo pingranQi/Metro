@@ -200,7 +200,7 @@ fun RequestBuilder<Drawable>.crossfadeListener(): RequestBuilder<Drawable> {
         override fun onLoadFailed(
             e: GlideException?,
             model: Any?,
-            target: Target<Drawable>
+            target: Target<Drawable>,
             isFirstResource: Boolean
         ): Boolean {
             return false

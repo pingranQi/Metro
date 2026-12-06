@@ -241,7 +241,7 @@ class UserInfoFragment : Fragment() {
                 override fun onLoadFailed(
                     e: GlideException?,
                     model: Any?,
-                    target: Target<Bitmap>
+                    target: Target<Bitmap>,
                     isFirstResource: Boolean,
                 ): Boolean {
                     return false
