@@ -2,8 +2,8 @@ apply plugin: 'com.android.library'
 apply plugin: 'kotlin-android'
 
 android {
-    compileSdk 36
-    namespace "code.name.monkey.appthemehelper"
+    compileSdk = 36
+    namespace = "code.name.monkey.appthemehelper"
 
     defaultConfig {
         minSdk 21
@@ -16,7 +16,7 @@ android {
         }
     }
     lint {
-        abortOnError false
+        abortOnError = false
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
