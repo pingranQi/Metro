@@ -20,6 +20,7 @@ import android.app.PendingIntent
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
 import android.os.CountDownTimer
 import android.os.SystemClock
 import android.widget.CheckBox
@@ -130,11 +131,34 @@ class SleepTimerDialog : DialogFragment() {
                         SystemClock.elapsedRealtime() + minutes * 60 * 1000
                     PreferenceUtil.nextSleepTimerElapsedRealTime = nextSleepTimerElapsedTime.toInt()
                     val am = requireContext().getSystemService<AlarmManager>()
-                    am?.setExact(
-                        AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                        nextSleepTimerElapsedTime,
-                        pi
-                    )
+                    am?.let { alarmManager ->
+                        val triggerAt = nextSleepTimerElapsedTime
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                            !alarmManager.canScheduleExactAlarms()
+                        ) {
+                            // Android 12+: exact-alarm access may be denied by the user/system.
+                            alarmManager.set(
+                                AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                                triggerAt,
+                                pi
+                            )
+                        } else {
+                            try {
+                                alarmManager.setExact(
+                                    AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                                    triggerAt,
+                                    pi
+                                )
+                            } catch (_: SecurityException) {
+                                // Permission can change between the capability check and scheduling.
+                                alarmManager.set(
+                                    AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                                    triggerAt,
+                                    pi
+                                )
+                            }
+                        }
+                    }
 
                     Toast.makeText(
                         requireContext(),
